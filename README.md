@@ -1,213 +1,205 @@
 # 🏡 PriceWise – California House Price Prediction
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1xcKteoOWX2WQdC_Nw5c9frmGq7_xeSP_?usp=sharing)
 ![Python](https://img.shields.io/badge/Python-3.x-blue)
 ![Machine Learning](https://img.shields.io/badge/Domain-Machine%20Learning-green)
-![Scikit--learn](https://img.shields.io/badge/Library-Scikit--learn-orange)
-![Internship](https://img.shields.io/badge/Internship-SkillMe-purple)
+![Scikit Learn](https://img.shields.io/badge/Library-Scikit--learn-orange)
+![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+
+**PriceWise** is a machine learning project that predicts median house values using the California Housing dataset. It explores data analysis, regression algorithms, model evaluation, overfitting prevention, and feature importance to build a reliable house price prediction model.
+
+## 🚀 Try the Notebook
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1xcKteoOWX2WQdC_Nw5c9frmGq7_xeSP_?usp=sharing)
+
+Open the notebook in Google Colab to explore the complete workflow and execute the experiments.
 
 ## 📌 Project Overview
 
-PriceWise is a machine learning project developed as part of the **SkillMe Remote Machine Learning Internship – Week 1**.
+The project uses the California Housing dataset to understand how household income, location, occupancy, and other housing characteristics relate to median house values.
 
-The project focuses on exploring the California Housing dataset, identifying relationships between housing features and median house prices, and developing a Linear Regression model to predict house values.
+The workflow includes:
 
-The model is evaluated against a simple average-price baseline to understand whether machine learning provides better predictions than a basic approach.
+- Exploratory Data Analysis using Pandas and Matplotlib.
+- Visualisation of house price distributions and feature relationships.
+- Training and evaluation of regression models.
+- Comparing models using Mean Absolute Error (MAE).
+- Diagnosing overfitting using different Decision Tree depths.
+- Comparing models using 5-fold cross-validation.
+- Feature engineering and feature importance analysis.
+- Saving and verifying the final trained model.
 
-## 🚀 Open the Notebook
+## 📊 Dataset
 
-**[CLICK HERE TO OPEN PRICEWISE IN GOOGLE COLAB](https://colab.research.google.com/drive/1xcKteoOWX2WQdC_Nw5c9frmGq7_xeSP_?usp=sharing)**
+**California Housing Dataset**
 
-You can view the notebook, explore the code, execute the cells and reproduce the analysis using Google Colab.
+- Source: Scikit-learn
+- Samples: 20,640
+- Original predictive features: 8
+- Target: Median house value
+- Target unit: $100,000
 
-## 🎯 Project Objectives
-
-- Explore and understand the California Housing dataset.
-- Perform Exploratory Data Analysis (EDA).
-- Visualize relationships between housing features and house prices.
-- Understand and implement regression.
-- Establish an average-price baseline model.
-- Train a Linear Regression model.
-- Evaluate model performance using MAE, RMSE and R².
-- Compare the trained model against the baseline.
-
-## 📊 Dataset Description
-
-The project uses the **California Housing dataset** available through Scikit-learn.
-
-| Attribute | Description |
-|---|---|
-| Total Records | 20,640 |
-| Input Features | 8 |
-| Target Variable | MedHouseVal |
-| Target Unit | $100,000 |
-
-### Features Used
+The dataset contains the following features:
 
 | Feature | Description |
 |---|---|
-| MedInc | Median income |
+| MedInc | Median household income |
 | HouseAge | Median house age |
-| AveRooms | Average number of rooms |
-| AveBedrms | Average number of bedrooms |
-| Population | District population |
+| AveRooms | Average rooms per household |
+| AveBedrms | Average bedrooms per household |
+| Population | Block group population |
 | AveOccup | Average household occupancy |
 | Latitude | Geographic latitude |
 | Longitude | Geographic longitude |
 
-**Dataset limitation:** House values are capped at 5.0 (approximately $500,000). This can affect predictions for higher-priced properties.
+The target values are expressed in units of $100,000.
 
 ## 🛠️ Technologies Used
 
 - Python
-- Pandas
 - NumPy
+- Pandas
 - Matplotlib
 - Seaborn
 - Scikit-learn
+- Joblib
 - Google Colab
+- Git and GitHub
 
-## 🔍 Project Workflow
+## 🤖 Machine Learning Models
 
-### 1. Data Loading and Exploration
-- Loaded the California Housing dataset using `fetch_california_housing(as_frame=True)`.
-- Inspected the dataset using `head()`, `describe()` and `.DESCR`.
-- Examined the dataset structure and statistical information.
+Three regression algorithms were evaluated:
 
-### 2. Exploratory Data Analysis
-Created visualizations to understand the distribution of house prices and relationships between features.
+1. Linear Regression
+2. Decision Tree Regressor
+3. Random Forest Regressor
 
-Visualizations include:
-- Histogram of median house prices.
-- Median income vs house prices.
-- House age vs house prices.
+### Model Comparison
 
-### 3. EDA Observations
+The following table shows the 5-fold cross-validation results obtained on the training dataset.
 
-**Observation 1 – House Price Distribution**
+| Model | Mean CV MAE | Standard Deviation |
+|---|---:|---:|
+| Linear Regression | 0.5291 | 0.0053 |
+| Decision Tree (Depth 10) | 0.4233 | 0.0084 |
+| Random Forest | **0.3479** | 0.0066 |
 
-Most house values are concentrated in the lower-to-middle price ranges, with a visible upper limit at 5.0 due to the dataset's price cap.
+Random Forest achieved the lowest cross-validation MAE among the three evaluated models.
 
-**Observation 2 – Median Income vs House Prices**
+### Overfitting Analysis
 
-House prices generally increase with median income, indicating a positive relationship between household income and median house values.
+Decision Trees were trained with maximum depth values of 3, 5, 10, and 20.
 
-**Observation 3 – House Age vs House Prices**
+The experiment demonstrated that deeper trees can achieve very low training error while their test error increases, indicating overfitting.
 
-House age shows a relatively weak relationship with house prices, as house values vary considerably across different age groups.
+A maximum depth of 10 achieved the lowest test MAE among the four tested configurations.
 
-### 4. Train-Test Split
+## 🏆 Final Model Performance
 
-The dataset was divided into:
-- Training data: 80%
-- Testing data: 20%
-
-The split was performed using `random_state=42`.
-
-### 5. Baseline Model
-
-An average-price baseline was created using the mean house value from the training dataset.
-
-The baseline predicts the same average value for every observation in the test dataset.
-
-### 6. Linear Regression Model
-
-A Linear Regression model was trained using the training dataset and evaluated using the held-out test dataset.
-
-### 7. Model Evaluation
-
-Model performance was measured using:
-- Mean Absolute Error (MAE)
-- Root Mean Squared Error (RMSE)
-- R² Score
-
-An actual vs predicted scatter plot was also created to visualize prediction accuracy.
-
-## 📈 Model Results
-
-The following results were obtained on the test dataset:
+The selected model is a **Random Forest Regressor** with 100 estimators and a maximum depth of 12.
 
 | Evaluation Metric | Result |
 |---|---:|
-| Baseline MAE | 0.9061 |
-| Linear Regression MAE | 0.5332 |
-| RMSE | 0.7456 |
-| R² Score | 0.5758 |
+| Test MAE | **0.3459** |
+| Test RMSE | 0.5232 |
+| R² Score | **0.7911** |
+| Test MAE in Dollars | $34,589.14 |
 
-### Performance Analysis
+The model achieves an R² score of 0.7911, indicating that it explains approximately 79.11% of the variation in the test-set target values.
 
-**Baseline MAE:** 0.9061 (approximately $90,607)
+MAE represents the average absolute prediction error. In this experiment, the model's predictions are off by approximately $34,589 on average.
 
-**Linear Regression MAE:** 0.5332 (approximately $53,320)
+### Feature Importance
 
-The Linear Regression model reduced the Mean Absolute Error by approximately **41.15%** compared with the baseline.
+The Random Forest feature importance analysis identified median household income (`MedInc`) as the most influential feature, followed by average occupancy (`AveOccup`) and geographic location.
 
-The model's MAE indicates that its predictions differ from actual house values by approximately $53,320 on average.
+### Feature Engineering
 
-The R² score of 0.5758 indicates that the model explains approximately 57.58% of the variation in house values in the test dataset.
+An additional feature, `BedroomRoomRatio`, was created:
 
-RMSE penalizes larger prediction errors more heavily than MAE.
+`AveBedrms / AveRooms`
 
-## 📉 Visualizations
+The original model achieved a cross-validation MAE of 0.3479, while the engineered version achieved 0.3498.
 
-The notebook contains the following visualizations:
+Since the additional feature did not improve performance, the original eight features were retained for the final model.
 
-1. Distribution of California House Prices.
-2. Median Income vs House Prices.
-3. House Age vs House Prices.
-4. Actual vs Predicted House Prices.
+## 📁 Repository Structure
 
-## ⚙️ How to Run the Project
-
-### Using Google Colab
-
-1. Open the notebook using the Colab badge at the top.
-2. Select **Runtime → Run all**.
-3. Execute all cells in sequence.
-4. Review the visualizations and model evaluation results.
-
-### Running Locally
-
-Clone the repository:
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+```text
+PriceWise/
+│
+├── PriceWise.ipynb
+├── price_model.joblib
+├── README.md
+└── requirements.txt
 ```
 
-Navigate to the project directory:
+## ⚙️ Installation and Usage
+
+### 1. Clone the repository
 
 ```bash
-cd PriceWise-House-Price-Prediction
+git clone https://github.com/Ayush-Joshi1/PriceWise.git
+cd PriceWise
 ```
 
-Install dependencies:
+### 2. Create a virtual environment (optional)
+
+```bash
+python -m venv venv
+```
+
+Activate it:
+
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux/macOS:**
+```bash
+source venv/bin/activate
+```
+
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Open the notebook using Jupyter Notebook or JupyterLab and execute the cells.
+### 4. Open the notebook
 
-## 📁 Repository Structure
-
-```text
-PriceWise-House-Price-Prediction/
-│
-├── PriceWise_Week1.ipynb
-├── README.md
-└── requirements.txt
+```bash
+jupyter notebook PriceWise.ipynb
 ```
 
-## 🏁 Conclusion
+Alternatively, open the notebook directly using the Google Colab link above.
 
-PriceWise demonstrates a complete beginner-level machine learning regression workflow, starting from dataset exploration and visualization to model training and evaluation.
+### 5. Load the saved model
 
-The Linear Regression model successfully outperformed the average-price baseline, achieving a test MAE of 0.5332 compared with the baseline MAE of 0.9061.
+```python
+import joblib
 
-This project provided practical experience in data exploration, regression modelling, performance evaluation and interpreting machine learning results.
+model = joblib.load("price_model.joblib")
+```
+
+The saved model can be used to generate predictions from new housing data containing the same eight input features in the original training order.
+
+## ⚠️ Limitations
+
+- The dataset represents California housing data derived from the 1990 U.S. Census.
+- House values are capped at 5.0 ($500,000), which limits predictions for higher-priced properties.
+- The model is trained on historical data and may not reflect current housing market conditions.
+- Feature importance indicates model-specific predictive contribution, not causation.
+
+## 👨‍💻 Author
+
+**Ayush Joshi**
+
+- GitHub: [Ayush-Joshi1](https://github.com/Ayush-Joshi1)
+- LinkedIn: [Ayush Joshi](https://www.linkedin.com/in/ayush-joshi-921840375/)
 
 ---
 
-**Developed as part of the SkillMe Remote Machine Learning Internship – Week 1.**
+Developed as part of the SkillMe Remote Machine Learning Internship.
 
-#MachineLearning #Python #DataScience #LinearRegression #SkillMe
+⭐ If you find this project useful, consider giving the repository a star!

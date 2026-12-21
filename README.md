@@ -1,205 +1,228 @@
-# 🏡 PriceWise – California House Price Prediction
+# 🏠 PriceWise – California House Price Prediction
 
-![Python](https://img.shields.io/badge/Python-3.x-blue)
-![Machine Learning](https://img.shields.io/badge/Domain-Machine%20Learning-green)
-![Scikit Learn](https://img.shields.io/badge/Library-Scikit--learn-orange)
-![Status](https://img.shields.io/badge/Status-In%20Progress-yellow)
+An end-to-end Machine Learning project that predicts median house values in California using housing and demographic features. PriceWise combines data analysis, model development, and an interactive Streamlit application to make house price estimation accessible through a simple user interface.
 
-**PriceWise** is a machine learning project that predicts median house values using the California Housing dataset. It explores data analysis, regression algorithms, model evaluation, overfitting prevention, and feature importance to build a reliable house price prediction model.
+## 🚀 Live Project & Notebook
 
-## 🚀 Try the Notebook
+**GitHub Repository:** [PriceWise](https://github.com/Ayush-Joshi1/PriceWise)
+
+**Google Colab Notebook:**
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/drive/1xcKteoOWX2WQdC_Nw5c9frmGq7_xeSP_?usp=sharing)
 
-Open the notebook in Google Colab to explore the complete workflow and execute the experiments.
-
 ## 📌 Project Overview
 
-The project uses the California Housing dataset to understand how household income, location, occupancy, and other housing characteristics relate to median house values.
+PriceWise uses the California Housing dataset provided by Scikit-learn to estimate median house prices based on eight input features.
 
-The workflow includes:
+The project covers the complete machine learning workflow, including:
 
-- Exploratory Data Analysis using Pandas and Matplotlib.
-- Visualisation of house price distributions and feature relationships.
-- Training and evaluation of regression models.
-- Comparing models using Mean Absolute Error (MAE).
-- Diagnosing overfitting using different Decision Tree depths.
-- Comparing models using 5-fold cross-validation.
-- Feature engineering and feature importance analysis.
-- Saving and verifying the final trained model.
+- Data loading, inspection and exploratory data analysis.
+- Data preprocessing and feature analysis.
+- Machine learning model development and evaluation.
+- Model serialization using Joblib.
+- Integration of the trained model into a Streamlit application.
+- Interactive predictions with input validation and visualisation.
+
+The application allows users to enter house-related information and instantly receive an estimated median house value.
 
 ## 📊 Dataset
 
-**California Housing Dataset**
+**Dataset:** California Housing Dataset  
+**Source:** Scikit-learn (`fetch_california_housing`)
 
-- Source: Scikit-learn
-- Samples: 20,640
-- Original predictive features: 8
-- Target: Median house value
-- Target unit: $100,000
+| Property | Description |
+|---|---|
+| Total records | 20,640 |
+| Input features | 8 |
+| Target variable | MedHouseVal |
+| Target unit | $100,000 |
 
-The dataset contains the following features:
+### Features Used
 
 | Feature | Description |
 |---|---|
-| MedInc | Median household income |
+| MedInc | Median income in the block group |
 | HouseAge | Median house age |
-| AveRooms | Average rooms per household |
-| AveBedrms | Average bedrooms per household |
+| AveRooms | Average number of rooms |
+| AveBedrms | Average number of bedrooms |
 | Population | Block group population |
 | AveOccup | Average household occupancy |
 | Latitude | Geographic latitude |
 | Longitude | Geographic longitude |
 
-The target values are expressed in units of $100,000.
+**Important:** The target variable is capped at 5.0, representing approximately $500,000. This is an inherent limitation of the dataset.
 
-## 🛠️ Technologies Used
+## 🔍 Exploratory Data Analysis
 
-- Python
-- NumPy
-- Pandas
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Joblib
-- Google Colab
-- Git and GitHub
+The notebook explores the dataset through statistical analysis and visualisations.
 
-## 🤖 Machine Learning Models
+Key observations:
 
-Three regression algorithms were evaluated:
+1. Most house values are concentrated in the lower-to-middle price ranges.
+2. Median income has a positive relationship with median house values.
+3. House age shows a comparatively weaker relationship with house prices.
+4. The dataset contains a visible upper price limit due to the target variable's $500,000 cap.
 
-1. Linear Regression
-2. Decision Tree Regressor
-3. Random Forest Regressor
+## 🤖 Machine Learning Workflow
 
-### Model Comparison
+The project follows these major steps:
 
-The following table shows the 5-fold cross-validation results obtained on the training dataset.
+1. Load the California Housing dataset.
+2. Perform data inspection and exploratory analysis.
+3. Analyse feature distributions and relationships.
+4. Prepare the input features and target variable.
+5. Develop and evaluate the machine learning model.
+6. Save the trained model using Joblib.
+7. Load the saved model into the Streamlit application.
+8. Generate predictions from user-provided inputs.
 
-| Model | Mean CV MAE | Standard Deviation |
-|---|---:|---:|
-| Linear Regression | 0.5291 | 0.0053 |
-| Decision Tree (Depth 10) | 0.4233 | 0.0084 |
-| Random Forest | **0.3479** | 0.0066 |
+### Model Integration
 
-Random Forest achieved the lowest cross-validation MAE among the three evaluated models.
+The trained model is saved as:
 
-### Overfitting Analysis
+`price_model.joblib`
 
-Decision Trees were trained with maximum depth values of 3, 5, 10, and 20.
+Joblib is used to serialize the trained model and load it into the application without retraining whenever the app starts.
 
-The experiment demonstrated that deeper trees can achieve very low training error while their test error increases, indicating overfitting.
+## 💻 Streamlit Web Application
 
-A maximum depth of 10 achieved the lowest test MAE among the four tested configurations.
+PriceWise includes an interactive web application built using Streamlit.
 
-## 🏆 Final Model Performance
+### Application Features
 
-The selected model is a **Random Forest Regressor** with 100 estimators and a maximum depth of 12.
+- **Interactive Inputs:** Enter values for all eight housing features.
+- **Real-Time Predictions:** Generate estimated house prices using the saved ML model.
+- **Input Validation:** Prevent invalid combinations, including average bedrooms exceeding average rooms.
+- **Error Handling:** Display clear messages when the model file is missing or cannot be loaded.
+- **Price Distribution:** Visualise the distribution of California house prices through a histogram.
+- **Prediction Indicator:** Display the predicted price as a vertical line on the histogram.
+- **Precise Inputs:** Support decimal values to reproduce notebook predictions accurately.
 
-| Evaluation Metric | Result |
+### Prediction Verification
+
+The notebook and Streamlit application were tested using identical input values.
+
+| Verification | Result |
 |---|---:|
-| Test MAE | **0.3459** |
-| Test RMSE | 0.5232 |
-| R² Score | **0.7911** |
-| Test MAE in Dollars | $34,589.14 |
+| Notebook prediction | $54,155.26 |
+| Streamlit prediction | $54,155.26 |
+| Difference | $0.00 |
 
-The model achieves an R² score of 0.7911, indicating that it explains approximately 79.11% of the variation in the test-set target values.
+This confirms that the application passes the same feature values to the saved model and reproduces the notebook prediction for the tested input.
 
-MAE represents the average absolute prediction error. In this experiment, the model's predictions are off by approximately $34,589 on average.
+## 🛠️ Technology Stack
 
-### Feature Importance
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Pandas | Data manipulation and analysis |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualisation |
+| Seaborn | Exploratory visualisation |
+| Scikit-learn | Dataset and machine learning |
+| Joblib | Model serialization |
+| Streamlit | Interactive web application |
+| Jupyter Notebook | Model development and experimentation |
+| Git & GitHub | Version control and project management |
 
-The Random Forest feature importance analysis identified median household income (`MedInc`) as the most influential feature, followed by average occupancy (`AveOccup`) and geographic location.
-
-### Feature Engineering
-
-An additional feature, `BedroomRoomRatio`, was created:
-
-`AveBedrms / AveRooms`
-
-The original model achieved a cross-validation MAE of 0.3479, while the engineered version achieved 0.3498.
-
-Since the additional feature did not improve performance, the original eight features were retained for the final model.
-
-## 📁 Repository Structure
+## 📂 Project Structure
 
 ```text
 PriceWise/
 │
-├── PriceWise.ipynb
-├── price_model.joblib
-├── README.md
-└── requirements.txt
+├── app.py                 # Streamlit web application
+├── PriceWise.ipynb        # Machine learning notebook
+├── price_model.joblib     # Saved trained ML model
+├── requirements.txt       # Project dependencies
+├── README.md              # Project documentation
+│
+└── venv/                  # Local virtual environment
 ```
 
-## ⚙️ Installation and Usage
+**Note:** The virtual environment folder is local and should not be committed to GitHub.
 
-### 1. Clone the repository
+## ⚙️ Installation & Setup
+
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/Ayush-Joshi1/PriceWise.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
 cd PriceWise
 ```
 
-### 2. Create a virtual environment (optional)
+### 3. Create a Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate it:
+Activate the environment:
 
-**Windows:**
-```bash
-venv\Scripts\activate
+**Windows PowerShell:**
+
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
-**Linux/macOS:**
-```bash
-source venv/bin/activate
-```
-
-### 3. Install dependencies
+### 4. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Open the notebook
+### 5. Run the Streamlit Application
 
 ```bash
-jupyter notebook PriceWise.ipynb
+streamlit run app.py
 ```
 
-Alternatively, open the notebook directly using the Google Colab link above.
+The application will be available at:
 
-### 5. Load the saved model
-
-```python
-import joblib
-
-model = joblib.load("price_model.joblib")
+```text
+http://localhost:8501
 ```
 
-The saved model can be used to generate predictions from new housing data containing the same eight input features in the original training order.
+**Important:** Keep `price_model.joblib` in the project root directory alongside `app.py`. The application requires this saved model to generate predictions.
 
-## ⚠️ Limitations
+## 📈 Model Output
 
-- The dataset represents California housing data derived from the 1990 U.S. Census.
-- House values are capped at 5.0 ($500,000), which limits predictions for higher-priced properties.
-- The model is trained on historical data and may not reflect current housing market conditions.
-- Feature importance indicates model-specific predictive contribution, not causation.
+The model predicts median house values in units of $100,000.
 
-## 👨‍💻 Author
+The application converts the prediction into dollars for easier interpretation.
 
-**Ayush Joshi**
+For example:
 
-- GitHub: [Ayush-Joshi1](https://github.com/Ayush-Joshi1)
-- LinkedIn: [Ayush Joshi](https://www.linkedin.com/in/ayush-joshi-921840375/)
+```text
+Model Output: 0.5415526
+Estimated Price: $54,155.26
+```
+
+The displayed prediction is a machine learning estimate and should not be interpreted as an actual property valuation.
+
+## 🔮 Future Improvements
+
+Potential enhancements include:
+
+- Deploying the Streamlit application publicly.
+- Improving model performance through hyperparameter tuning.
+- Experimenting with additional regression algorithms.
+- Adding model comparison and evaluation dashboards.
+- Improving the user interface with additional visualisations.
+- Exploring more advanced feature engineering techniques.
+
+## 🎯 Conclusion
+
+PriceWise demonstrates an end-to-end machine learning workflow, from exploring housing data and developing a predictive model to integrating the saved model into an interactive web application.
+
+By combining Python, Scikit-learn, Joblib and Streamlit, the project transforms a machine learning model into an accessible application that generates house price estimates from user-provided inputs.
 
 ---
 
-Developed as part of the SkillMe Remote Machine Learning Internship.
+**Developed by:** [Ayush Joshi](https://github.com/Ayush-Joshi1)
 
-⭐ If you find this project useful, consider giving the repository a star!
+**Project:** PriceWise – California House Price Prediction

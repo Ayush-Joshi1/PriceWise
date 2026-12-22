@@ -1,4 +1,4 @@
-
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import streamlit as st
@@ -24,6 +24,12 @@ st.subheader("California House Price Prediction")
 st.write(
     "An interactive machine learning application "
     "to estimate California house prices."
+)
+st.info(
+    "📌 Dataset Note: This application uses the California "
+    "Housing dataset derived from the 1990 U.S. Census. "
+    "Predictions represent historical median house values "
+    "and should not be interpreted as current market prices."
 )
 
 
@@ -89,21 +95,21 @@ feature_names = [
 feature_data = housing_df[feature_names]
 
 
+
 # --------------------------------------------------
-# 5. HOUSE INPUT SECTION
+# 5. HOUSE INPUT SIDEBAR
 # --------------------------------------------------
 
-st.divider()
-st.header("🏡 Enter House Details")
+with st.sidebar:
 
-st.write(
-    "Enter the following values to estimate "
-    "the median house price."
-)
+    st.header("🏡 House Details")
 
-col1, col2 = st.columns(2)
+    st.write(
+        "Enter the property characteristics "
+        "to estimate its median house value."
+    )
 
-with col1:
+    st.subheader("Income and Age")
 
     med_inc = st.number_input(
         "Median Income (in $10,000s)",
@@ -123,6 +129,8 @@ with col1:
         format="%.0f"
     )
 
+    st.subheader("Rooms and Occupancy")
+
     ave_rooms = st.number_input(
         "Average Rooms",
         min_value=float(feature_data["AveRooms"].min()),
@@ -141,8 +149,14 @@ with col1:
         format="%.6f"
     )
 
-
-with col2:
+    ave_occup = st.number_input(
+        "Average Occupancy",
+        min_value=float(feature_data["AveOccup"].min()),
+        max_value=float(feature_data["AveOccup"].max()),
+        value=float(feature_data["AveOccup"].median()),
+        step=0.000001,
+        format="%.6f"
+    )
 
     population = st.number_input(
         "Population",
@@ -152,14 +166,7 @@ with col2:
         step=1
     )
 
-    ave_occup = st.number_input(
-        "Average Occupancy",
-        min_value=float(feature_data["AveOccup"].min()),
-        max_value=float(feature_data["AveOccup"].max()),
-        value=float(feature_data["AveOccup"].median()),
-        step=0.000001,
-        format="%.6f"
-    )
+    st.subheader("Location")
 
     latitude = st.number_input(
         "Latitude",
@@ -178,6 +185,7 @@ with col2:
         step=0.000001,
         format="%.6f"
     )
+
 
 
 # --------------------------------------------------
@@ -269,3 +277,225 @@ ax.set_title("Distribution of California House Prices")
 
 st.pyplot(fig)
 plt.close(fig)
+
+
+
+# --------------------------------------------------
+# 8. WHAT-IF EXPLORER
+# --------------------------------------------------
+
+st.divider()
+st.header("🔍 What-If Explorer")
+
+st.write(
+    "Explore how changing one house feature affects "
+    "the predicted house price while keeping all other "
+    "input values constant."
+)
+
+if prediction is not None:
+
+    # Select the feature to investigate
+    selected_feature = st.selectbox(
+        "Choose a feature to vary:",
+        options=feature_names,
+        index=0,
+        format_func=lambda x: {
+            "MedInc": "Median Income",
+            "HouseAge": "House Age",
+            "AveRooms": "Average Rooms",
+            "AveBedrms": "Average Bedrooms",
+            "Population": "Population",
+            "AveOccup": "Average Occupancy",
+            "Latitude": "Latitude",
+            "Longitude": "Longitude"
+        }[x]
+    )
+
+    # Store current input values
+    current_inputs = input_data.iloc[0].to_dict()
+
+    # Generate 30 values across the selected feature's range
+    feature_values = np.linspace(
+        feature_data[selected_feature].min(),
+        feature_data[selected_feature].max(),
+        30
+    )
+
+    # Keep other features unchanged
+    scenario_data = pd.DataFrame(
+        [current_inputs.copy() for _ in range(30)]
+    )
+
+    scenario_data[selected_feature] = feature_values
+
+    # Maintain the exact model feature order
+    scenario_data = scenario_data[feature_names]
+
+    # Predict prices for all 30 scenarios
+    scenario_predictions = model.predict(scenario_data) * 100000
+
+    # Create What-If chart
+    what_if_fig, what_if_ax = plt.subplots(figsize=(10, 5))
+
+    what_if_ax.plot(
+        feature_values,
+        scenario_predictions,
+        marker="o",
+        linewidth=2,
+        label="Predicted House Price"
+    )
+
+    # Mark the current feature value
+    current_value = current_inputs[selected_feature]
+
+    what_if_ax.axvline(
+        current_value,
+        color="red",
+        linestyle="--",
+        linewidth=2,
+        label=f"Current Value: {current_value:.3f}"
+    )
+
+    what_if_ax.set_xlabel(selected_feature)
+    what_if_ax.set_ylabel("Predicted House Price ($)")
+    what_if_ax.set_title(
+        f"What-If Analysis: {selected_feature} vs House Price"
+    )
+
+    what_if_ax.grid(True, alpha=0.3)
+    what_if_ax.legend()
+
+    what_if_fig.tight_layout()
+
+    st.pyplot(what_if_fig)
+    plt.close(what_if_fig)
+
+    st.caption(
+        "The chart varies one feature across 30 values "
+        "within the dataset range. All other inputs remain fixed."
+    )
+
+else:
+
+    st.info(
+        "Please enter valid house details to use the What-If Explorer."
+    )
+
+
+# --------------------------------------------------
+# 9. CALIFORNIA HOUSING MAP
+# --------------------------------------------------
+
+st.divider()
+st.header("🗺️ California Housing Map")
+
+st.write(
+    "Explore the geographical distribution of "
+    "2,000 sampled housing records across California."
+)
+
+# Select 2,000 houses for visualization
+map_data = housing_df[["Latitude", "Longitude"]].sample(
+    n=2000,
+    random_state=42
+)
+
+# Streamlit map
+st.map(
+    map_data,
+    latitude="Latitude",
+    longitude="Longitude",
+    zoom=5
+)
+
+st.caption(
+    "Map points represent housing records from the California "
+    "Housing dataset, not exact individual property addresses."
+)
+
+
+
+# --------------------------------------------------
+# 10. WHAT DRIVES PRICE?
+# --------------------------------------------------
+
+st.divider()
+st.header("📊 What Drives House Prices?")
+
+st.write(
+    "The Random Forest model evaluates multiple housing "
+    "features to estimate median house values. The chart "
+    "below shows how important each feature was to the model."
+)
+
+# Extract feature importance from the trained model
+importance_df = pd.DataFrame({
+    "Feature": feature_names,
+    "Importance": model.feature_importances_
+})
+
+importance_df = importance_df.sort_values(
+    by="Importance",
+    ascending=True
+)
+
+# Feature importance chart
+importance_fig, importance_ax = plt.subplots(figsize=(10, 5))
+
+importance_ax.barh(
+    importance_df["Feature"],
+    importance_df["Importance"]
+)
+
+importance_ax.set_xlabel("Feature Importance")
+importance_ax.set_ylabel("Housing Features")
+importance_ax.set_title("Random Forest Feature Importance")
+importance_ax.grid(axis="x", alpha=0.3)
+
+importance_fig.tight_layout()
+
+st.pyplot(importance_fig)
+plt.close(importance_fig)
+
+# Display importance values
+st.subheader("Feature Importance Values")
+
+display_importance = importance_df.sort_values(
+    by="Importance",
+    ascending=False
+).copy()
+
+display_importance["Importance"] = (
+    display_importance["Importance"].round(4)
+)
+
+st.dataframe(
+    display_importance,
+    use_container_width=True,
+    hide_index=True
+)
+
+# Plain-language explanation
+st.subheader("Understanding the Results")
+
+top_feature = display_importance.iloc[0]["Feature"]
+top_importance = display_importance.iloc[0]["Importance"]
+
+st.write(
+    f"**{top_feature}** is the most influential feature "
+    f"in this trained Random Forest model, with an importance "
+    f"score of {top_importance:.4f}."
+)
+
+st.write(
+    "The What-If Explorer complements this chart by showing "
+    "how the model's prediction changes when one feature "
+    "is varied while the remaining inputs stay constant."
+)
+
+st.info(
+    "Feature importance describes how the model uses features "
+    "for prediction. It does not establish causation or guarantee "
+    "that changing a feature will change an actual property's value."
+)

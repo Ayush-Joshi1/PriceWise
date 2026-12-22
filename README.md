@@ -4,6 +4,13 @@ An end-to-end Machine Learning project that predicts median house values in Cali
 
 ## 🚀 Live Project & Notebook
 
+Try PriceWise directly in your browser:
+
+👉 **[Launch PriceWise – California House Price Prediction](https://pricewise-nzkpxxtkjdd9ndpnxwrty9.streamlit.app/)**
+
+The application allows users to interactively enter housing features
+and receive machine learning-based house price estimates.
+
 **GitHub Repository:** [PriceWise](https://github.com/Ayush-Joshi1/PriceWise)
 
 **Google Colab Notebook:**

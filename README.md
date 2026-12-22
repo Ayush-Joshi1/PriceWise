@@ -221,6 +221,33 @@ PriceWise demonstrates an end-to-end machine learning workflow, from exploring h
 
 By combining Python, Scikit-learn, Joblib and Streamlit, the project transforms a machine learning model into an accessible application that generates house price estimates from user-provided inputs.
 
+## Testing and Validation
+
+The PriceWise Streamlit application was tested using five different input combinations to evaluate prediction behaviour and application functionality.
+
+### Test Results
+
+| Test Case | Predicted Median House Value |
+|---|---:|
+| Test 1 | $54,155.26 |
+| Test 2 | $76,761.75 |
+| Test 3 | $489,691.18 |
+| Test 4 | $247,498.84 |
+| Test 5 | $220,113.50 |
+
+### Validation and Reliability
+
+- Tested multiple combinations of housing and demographic features.
+- Verified that changing input values updates the predicted house price.
+- Implemented validation to prevent average bedrooms from exceeding average rooms.
+- Added model-loading error handling to prevent application crashes when the trained model file is missing.
+- Maintained the expected feature names and ordering when passing input data to the trained model.
+
+### Observations
+
+The application generated varying price estimates across the five test combinations. The predictions demonstrate how changes in housing characteristics and geographical information influence the model's output.
+
+All predictions are machine learning estimates and should not be interpreted as actual property valuations.
 ---
 
 **Developed by:** [Ayush Joshi](https://github.com/Ayush-Joshi1)
